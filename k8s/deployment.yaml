@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maryam-portfolio-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: maryam-portfolio
+  template:
+    metadata:
+      labels:
+        app: maryam-portfolio
+    spec:
+      containers:
+        - name: maryam-portfolio
+          image: maryamyaqoob8381/maryam-portfolio:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+            limits:
+              cpu: "500m"
